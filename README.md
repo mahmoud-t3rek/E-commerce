@@ -2,51 +2,54 @@
 
 ![NestJS](https://img.shields.io/badge/nestjs-%23E0234E.svg?style=for-the-badge&logo=nestjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
-![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white)
 ![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens)
 ![Bcrypt](https://img.shields.io/badge/Security-Bcrypt-blue?style=for-the-badge)
 
-A robust, enterprise-grade E-commerce backend built with **NestJS**. This project demonstrates a highly scalable modular architecture, focusing on secure authentication, data integrity, and clean code principles.
+A high-performance, enterprise-ready E-commerce API built with **NestJS** and **TypeScript**. This project features a scalable **NoSQL** data architecture and implements rigorous security standards for modern web applications.
 
 ---
 
 ## 🌟 Core Features
 
 ### 🛡️ Security & Authentication
-* **Password Hashing:** Industry-standard encryption using `Bcrypt` for all user credentials.
-* **JWT Authentication:** Secure stateless authentication implemented via JSON Web Tokens.
-* **Request Validation:** Strict DTO (Data Transfer Object) validation using `class-validator` and `class-transformer`.
-* **Guards & Interceptors:** Custom NestJS Guards to protect sensitive routes and handle authorization levels.
+* **Password Hashing:** Full implementation of `Bcrypt` for one-way salt-based hashing of user credentials.
+* **JWT Strategy:** Stateless authentication using JSON Web Tokens with secure payload signing.
+* **Data Validation:** Global validation pipes using `class-validator` to ensure all incoming data meets strict DTO schemas.
+* **Encapsulation:** Complete separation of concerns, ensuring that sensitive logic (like password handling) is isolated within the Auth module.
 
 ### 📦 Business Modules
-* **User Module:** Complete identity management including registration and profile handling.
-* **Product Module:** Full CRUD operations for managing a dynamic product catalog.
-* **Category System:** Multi-level organization including Categories and Sub-categories.
-* **Brand Management:** Dedicated module for tracking and filtering by product brands.
-* **Shopping Cart:** Persistent cart logic to manage user selections before checkout.
+* **User Management:** Secure signup, login, and profile authorization.
+* **Product Catalog:** Dynamic product management optimized for NoSQL document structures.
+* **Category Hierarchy:** Specialized modules for Categories and Sub-categories to support deep filtering.
+* **Brand Module:** Dedicated entity management for manufacturing brands.
+* **Cart Logic:** Advanced shopping cart management, handling real-time item updates.
 
 ---
 
-## 🏗 Modular Architecture
+## 🏗 Project Architecture
 
-The project follows the **NestJS Modular Pattern**, ensuring each domain is decoupled and maintainable:
+The project follows the **NestJS Modular Pattern**, which is highly efficient for NoSQL scaling:
+
+
 
 | Module | Responsibility |
 | :--- | :--- |
-| **Auth/User** | Handles hashing, JWT strategy, and user persistence. |
-| **Product** | Manages product inventory and specifications. |
-| **Category** | Handles the hierarchy of product groupings. |
-| **Brand** | Manages manufacturer and brand identities. |
-| **Cart** | Logic for adding, removing, and updating cart items. |
+| **Auth/User** | Secure identity management, encryption, and token issuance. |
+| **Product** | Management of the product document collection. |
+| **Category** | Organizational structure for main and sub-categorical data. |
+| **Brand** | Brand-specific metadata and product associations. |
+| **Cart** | Session-based or persistent user shopping cart logic. |
 
 ---
 
 ## 🛠 Tech Stack
 * **Framework:** [NestJS](https://nestjs.com/)
 * **Language:** TypeScript
-* **Security:** Bcrypt, Passport-JWT
-* **Validation:** Class-validator, Class-transformer
-* **Database:** (Please specify e.g., PostgreSQL/MongoDB with TypeORM/Prisma)
+* **Database:** NoSQL (MongoDB)
+* **ODM:** Mongoose / Typegoose
+* **Security:** Bcrypt (Hashing) & Passport-JWT (Authorization)
+* **Validation:** Class-validator & Class-transformer
 
 ---
 
