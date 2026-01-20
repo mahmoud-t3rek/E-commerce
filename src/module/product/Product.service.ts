@@ -1,5 +1,5 @@
 import { BadRequestException, ConflictException, Injectable, InternalServerErrorException, NotFoundException, Param, UploadedFile } from '@nestjs/common';
-import { brandRepository, HUserDocument } from 'src/DB';
+import { brandRepository, HUserDocument, userRepository } from 'src/DB';
 import { S3Service } from 'src/common/services/email/S3Config';
 import { Types } from 'mongoose';
 import slugify from 'slugify';
@@ -22,6 +22,7 @@ private readonly categoryRepo:categoryRepository,
     private readonly brandvalid:BrandValidatorService,
     private readonly subCategoryRepo:SubcategoryRepository,
     private readonly productRepo:ProductRepository,
+    private readonly userRepo:userRepository
 ) {
     
 }
@@ -176,47 +177,7 @@ if (!productUpdate) {
 
 return productUpdate;
 }
-// async updateProductImage(id:Types.ObjectId,user:HUserDocument,file:Express.Multer.File){  
-//       const Product=await this.ProductRepo.findOne({filter:{_id:id,createdBy:user._id}})
-//       if(!Product){
-//         throw new NotFoundException("Product not found")
-//       }
-//         if(!file){
-//               throw new BadRequestException("must send new Image")
-//         }
-//         // const Category=await this.categoryRepo.findOne({filter:{_id:Product.categoryId}})
-//         // const assetFolderId = Product.assetFolderId;
 
-//   let url: string | undefined;
-
-//   // try {
-//   //   url = await this.s3Service.uploadFile({
-//   //     path: `category/${Category?.assetFoldeId}/${assetFolderId}/${file.originalname}`,
-//   //     file
-//   //   });
-
-//     const updatedProduct = await this.ProductRepo.findByIdAndUpdate(
-//       id,
-//       { image: url },
-//       { new: true }
-//     );
-
-//     if (!updatedProduct) {
-//       await this.s3Service.deleteFile({ Key: url });
-//       throw new BadRequestException("Failed to update Product image");
-//     }
-
-    
-//     if (Product.image) {
-//       await this.s3Service.deleteFile({ Key: Product.image });
-//     }
-
-//     return updatedProduct;
-//   } catch (err) {
-//     if (url) await this.s3Service.deleteFile({ Key: url });
-//     throw err;
-//   }
-// }
 async freezeProduct(id:Types.ObjectId,user:HUserDocument){
   
 const Product = await this.ProductRepo.findOneAndUpdate(
@@ -278,6 +239,33 @@ async getProducts(query:QueryDto){
 
    
  }
+async addToWishList(id: Types.ObjectId, user: HUserDocument) {
+  const product = await this.productRepo.findOne({ filter: { _id: id } });
+  if (!product) {
+    throw new NotFoundException('product not found');
+  }
+
+  const updatedUser = await this.userRepo.findOneAndUpdate(
+    { _id: user.id },
+    [
+      {
+        $set: {
+          wishList: {
+            $cond: [
+              { $in: [id, '$wishList'] },
+              { $setDifference: ['$wishList', [id]] }, 
+              { $concatArrays: ['$wishList', [id]] }, 
+            ],
+          },
+        },
+      },
+    ],
+    { new: true }
+  );
+
+  return updatedUser;
+}
+
 
 }
 

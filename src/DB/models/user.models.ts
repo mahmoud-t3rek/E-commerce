@@ -1,7 +1,8 @@
 import { MongooseModule, Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { userGender, userProvider, userRole } from "src/common/enums";
-import { Document, HydratedDocument } from "mongoose";
+import { Document, HydratedDocument, Types } from "mongoose";
 import { HOtpDocument } from "./otp.model";
+import { ref } from "node:process";
 
 @Schema({ timestamps: true })
 export class User extends Document {
@@ -44,6 +45,8 @@ export class User extends Document {
 
   @Prop({ type: Boolean }) 
   confirmed: boolean;
+  @Prop({type:[{type:Types.ObjectId,ref:"Product"}]})
+  wishList:Types.ObjectId[]
   otp?:HOtpDocument[]
 }
 

@@ -7,7 +7,7 @@ import { FileFieldsInterceptor, FileInterceptor } from '@nestjs/platform-express
 import type {  HUserDocument } from 'src/DB';
 import { UserDecrator } from '../../common/decorators';
 import { CartService } from './Cart.service';
-import { CartProduct, CreateCartDto, IDDto, QueryDto, UpdateCart } from './DTO/Cart.dto';
+import { CartProduct, CreateCartDto, IDDto, QueryDto, UpdateCart, updateQuentityDto } from './DTO/Cart.dto';
 
 
 
@@ -72,4 +72,5 @@ export class CartController {
     const Cart = await this.CartService.clearCarts(param.Id,user);
     return { message: 'done', Cart };
   }
+
 }

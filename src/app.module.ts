@@ -12,6 +12,8 @@ import { categoryModule } from './module/catgory/catogery.module';
 import { SubcategoryModule } from './module/Supcatgory/Subcatogery.module';
 import { ProductModule } from './module/product/product.module';
 import { CartModule } from './module/Cart/Cart.module';
+import { CouponModule } from './module/Coupon/Coupon.module';
+import { OrderModule } from './module/Order/order.module';
 
 
 @Module({
@@ -25,7 +27,9 @@ BrandModule,
 categoryModule,
 SubcategoryModule,
 ProductModule,
-CartModule
+CartModule,
+CouponModule,
+OrderModule,
 ]
 ,
   controllers: [AppController],

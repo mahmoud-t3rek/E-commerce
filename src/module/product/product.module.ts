@@ -17,6 +17,6 @@ import { ProductRepository } from 'src/DB/repository/Product.repositry';
 @Module({
   imports:[UserModel,brandModel,SubcategoryModel,categoryModel,ProductModel],
   controllers: [ProductController],
-  providers: [ProductService,TokenService,JwtService,userRepository,brandRepository,S3Service,SubcategoryRepository,BrandValidatorService ,categoryRepository,ProductRepository]
+  providers: [ProductService,TokenService,JwtService,userRepository,brandRepository,userRepository,S3Service,SubcategoryRepository,BrandValidatorService ,categoryRepository,ProductRepository]
 })
 export class ProductModule {}

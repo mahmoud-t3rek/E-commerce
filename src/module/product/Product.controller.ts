@@ -120,4 +120,17 @@ export class ProductController {
     const Product = await this.ProductService.getProducts(query);
     return { message: 'done', Product };
   }
+   @Auth({
+    role: [userRole.admin],
+    typetoken: TokenType.access,
+  })
+  @Post('addToWishList/:Id')
+  async addToWishList(
+    @Param() param:IDDto,
+    @UserDecrator() user: HUserDocument,
+  ) {
+    
+    const userExist = await this.ProductService.addToWishList(param.Id, user);
+    return { message: 'done', user:userExist };
+  }
 }

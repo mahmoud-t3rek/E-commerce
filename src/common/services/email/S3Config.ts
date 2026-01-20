@@ -75,31 +75,41 @@ file:Express.Multer.File
    }
    return Key
 }
+UploadFiles = async ({
+  storetype = storageType.cloud,
+  Bucket = process.env.AWS_BUCKETNAME!,
+  path = "genreal",
+  ACL = "private" as ObjectCannedACL,
+  files = [],
+  LargeFile = false
+}: {
+  path: string
+  Bucket?: string
+  ACL?: ObjectCannedACL
+  storetype?: storageType
+  files?: Express.Multer.File[]
+  LargeFile?: boolean
+}) => {
 
- UploadFiles=async({
-    storetype=storageType.cloud,
-    Bucket=process.env.AWS_BUCKETNAME!,
-    path="genreal",
-    ACL="private" as ObjectCannedACL,
-    files,
-    LargeFile=false
-}:{
-path:string
-Bucket?:string
-ACL?:ObjectCannedACL,
-storetype?:storageType,
-files:Express.Multer.File[]
-LargeFile?:Boolean
-})=>{
-let urls:string[]=[]
-if(LargeFile==true){
-urls=await Promise.all(files.map(file=>this.UploadLargeFile({Bucket,ACL,path,file})))
-}else{
-urls=await Promise.all(files.map(file=>this.uploadFile({Bucket,ACL,path,file})))
-}
-return urls
+  if (!files || !Array.isArray(files) || files.length === 0) {
+    return [];
+  }
 
+  let urls: string[] = [];
+
+  if (LargeFile) {
+    urls = await Promise.all(
+      files.map(file => this.UploadLargeFile({ Bucket, ACL, path, file }))
+    );
+  } else {
+    urls = await Promise.all(
+      files.map(file => this.uploadFile({ Bucket, ACL, path, file }))
+    );
+  }
+
+  return urls;
 }
+
 createUrlRequestPresigner=async({
     Bucket=process.env.AWS_BUCKETNAME!,
     path="genreal",

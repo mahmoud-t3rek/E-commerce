@@ -7,9 +7,7 @@ import slugify from 'slugify';
 import { randomUUID } from 'crypto';
 import { categoryRepository } from 'src/DB/repository/catogeryrepositry';
 import { BrandValidatorService } from 'src/common/Utility/CheckBrands.utilty';
-import { CartProduct, CreateCartDto, QueryDto, UpdateCart } from './DTO/Cart.dto';
-import { SubcategoryRepository } from 'src/DB/repository/supcatogeryrepositry';
-import { promise } from 'zod';
+import { CartProduct, CreateCartDto, QueryDto, UpdateCart, updateQuentityDto } from './DTO/Cart.dto';
 import { CartRepository } from 'src/DB/repository/Cartrepositry';
 import { ProductRepository } from 'src/DB/repository/Product.repositry';
 import { userRole } from 'src/common';
@@ -142,6 +140,7 @@ async deleteProductFromCart(productId: Types.ObjectId, user: HUserDocument) {
   return cart;
 }
 
+
 async clearCarts(cartId: Types.ObjectId, user: HUserDocument) {
   const cart = await this.CartRepo.findOneAndDelete({
      
@@ -160,5 +159,4 @@ async clearCarts(cartId: Types.ObjectId, user: HUserDocument) {
 
 }
 
- 
   

@@ -9,15 +9,18 @@ import { atLeastOne } from 'src/common/decorators/brandcostum';
 import { Brand } from 'src/DB';
 import { string } from 'zod';
 
-export class CartProduct {
-  @IsMongoId()
-  @IsNotEmpty()
-  productId:Types.ObjectId
-
+export class updateQuentityDto {
   @IsNumber()
   @IsNotEmpty()
   @Type(()=>Number)
   quentity:number 
+}
+
+export class CartProduct extends updateQuentityDto   {
+  @IsMongoId()
+  @IsNotEmpty()
+  productId:Types.ObjectId
+
 }
 
 export class CreateCartDto {
